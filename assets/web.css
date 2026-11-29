@@ -266,3 +266,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .mc-salto.salta{animation:mc-salta 620ms cubic-bezier(.3,.7,.3,1)}
 @keyframes mc-salta{0%{transform:translateY(0)}35%{transform:translateY(-90px) rotateY(180deg)}70%{transform:translateY(0) rotateY(360deg)}82%{transform:translateY(0) scaleY(.88)}100%{transform:none}}
 @media (hover:hover) and (min-width:700px){.mascota .mc-cubo i{pointer-events:auto;cursor:pointer}}
+
+/* La llamada con Mikel (29/11/2026): lo más visible de la landing; filtra el Calendly */
+.llamada{padding-block:clamp(24px,4vw,56px)}
+.llamada-caja{position:relative;overflow:hidden;padding:clamp(28px,5vw,64px);border-radius:28px;background:radial-gradient(120% 140% at 100% 0%,rgba(30,155,240,.28),transparent 55%),var(--noche-2);box-shadow:0 0 0 1px rgba(92,192,255,.35),0 20px 60px rgba(30,155,240,.18)}
+.llamada-eti{display:inline-block;margin-bottom:18px;padding:5px 12px;border-radius:999px;background:var(--azul-suave);color:var(--azul-vivo);font-size:14px;font-weight:650}
+.llamada-caja .t-1{max-width:18ch}
+.llamada-caja .t-intro{max-width:60ch;margin-top:18px;color:var(--niebla)}
+.boton.grande{min-height:64px;padding:0 36px;font-size:19px;border-radius:16px}
+.llamada-prueba{margin:30px 0 0;padding-top:20px;border-top:1px solid var(--noche-3);color:var(--niebla);font-size:16px}
+@media (max-width:760px){.boton.grande{width:100%}}
+.llamada-accion{margin-top:30px}.llamada-accion .nota{margin-top:14px;max-width:52ch}
