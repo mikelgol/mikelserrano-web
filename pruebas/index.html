@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRUEBAS: El vídeo que ya publicaste, otra vez delante de gente que no te sigue. | Mikel Serrano</title>
+<meta name="description" content="Un reel de prueba solo se lo enseña Instagram a gente que no te sigue, y no sale en tu perfil. Esta skill coge tus vídeos que mejor han ido, les cambia el arranque, el orden y el título para que no cuenten como repetidos, y los programa en Metricool como prueba.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="PRUEBAS: El vídeo que ya publicaste, otra vez delante de gente que no te sigue. | Mikel Serrano">
+<meta property="og:description" content="Un reel de prueba solo se lo enseña Instagram a gente que no te sigue, y no sale en tu perfil. Esta skill coge tus vídeos que mejor han ido, les cambia el arranque, el orden y el título para que no cuenten como repetidos, y los programa en Metricool como prueba.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0A1530">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/web.css?v=b0c9d8f5">
+</head>
+<body>
+<header class="cab">
+  <div class="wrap">
+    <a class="marca" href=".././">Mikel Serrano<span>.</span></a>
+    <nav class="menu" aria-label="Principal">
+      <a class="lejos" href="../skills/">Skills</a>
+      <a class="lejos" href="https://mikelserrano.com/claude/editor/">Sistema de edición</a>
+      <a class="lejos" href="../#animados">Animados</a>
+      <a class="lejos" href="../#lo-cuentan">Testimonios</a>
+      <a href="https://www.instagram.com/mikelserranoagencia/">Instagram</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="ficha">
+  <div class="wrap">
+    <p class="migas"><a href="../skills/">Todas las skills</a></p>
+    <span class="gigante">PRUEBAS</span>
+    <span class="tipo">Skill, gratis</span>
+    <h1>El vídeo que ya publicaste, otra vez delante de gente que no te sigue.</h1>
+    <p class="t-intro">Un reel de prueba solo se lo enseña Instagram a gente que no te sigue, y no sale en tu perfil. Esta skill coge tus vídeos que mejor han ido, les cambia el arranque, el orden y el título para que no cuenten como repetidos, y los programa en Metricool como prueba.</p>
+    <ol>
+        <li>Abre Claude Code en la carpeta de tu agencia. Si aún no la tienes, empieza por <a href="https://claude.ai/artifact/NoWDqpQPhTHqweBtCnZxTt" target="_blank" rel="noopener">el prompt de CARPETA</a>.</li>
+        <li>Conecta Metricool a tu Claude. Si tu plan no deja programar por la API, la skill te deja cada prueba montada y la subes tú como reel de prueba desde la app.</li>
+        <li>Copia la skill, pégala y envíala.</li>
+        <li>Dile «saca pruebas de la cuenta de X». Te enseña las versiones antes de programar nada.</li>
+    </ol>
+    <div class="accion">
+      <button class="boton" type="button" data-copiar="t-pruebas" data-label="Copiar la skill">Copiar la skill</button>
+      <span class="estado" aria-live="polite"></span>
+    </div>
+    <p class="nota">Va aparte de la skill de SEMANA: SEMANA programa lo nuevo de cada cliente y esta saca pruebas de lo que ya ha salido. Necesitas ffmpeg en el ordenador; si no lo tienes, tu Claude lo instala.</p>
+    <details><summary>Ver la skill entera</summary><pre id="t-pruebas">Crea en esta carpeta el fichero .claude/skills/reels-de-prueba/SKILL.md con todo lo que va a partir de la siguiente línea, tal cual. Si ya tengo una skill con ese nombre, enséñame en qué cambia antes de sustituirla. Cuando acabes, dime en una línea cómo la uso.
+
+---
+name: reels-de-prueba
+description: Saca reels de prueba (trial reels) de los vídeos ya publicados de una cuenta, con cambios suficientes para que Instagram no los tome por repetidos, y los programa en Metricool. Se activa con "saca pruebas de X", "reels de prueba de X" o "programa las pruebas de la semana".
+---
+
+# Reels de prueba
+
+Un reel de prueba es un vídeo que Instagram enseña solo a gente que no sigue la cuenta y que no sale en el perfil. Bien hecho, un vídeo que ya publicaste vuelve a tener otra vida. Mal hecho, Instagram lo toma por repetido y se queda en cero.
+
+## Antes de nada
+- Metricool tiene que estar conectado. Si no puedes programar por la API, me dejas cada prueba montada en una carpeta, con su texto y su hora, y la subo yo.
+- Necesitas ffmpeg. Si no está, me pides permiso para instalarlo.
+- De cada cuenta, en clientes/&lt;cliente&gt;/: sus colores y su letra, sus hashtags y las palabras de "comenta X" que tiene activas. Lo que falte me lo preguntas una vez y lo apuntas ahí.
+- Llevas un registro en clientes/&lt;cliente&gt;/pruebas.md: vídeo, qué cambios llevó, fecha y visualizaciones a los 7 días. Lo lees antes de elegir nada.
+
+## 1. Qué vídeos salen
+- Los que más visualizaciones han tenido en los últimos cinco meses, según Metricool.
+- Solo vídeos que ya salieron como normales hace al menos 7 días. Lo que no ha salido nunca se guarda para publicarlo normal.
+- Fuera lo que está atado a una fecha, una campaña o una noticia que ya ha pasado.
+- Fuera lo que no es de la cuenta, aunque aparezca en su Metricool.
+- Si el vídeo lleva texto quemado encima y no tengo el clip limpio, no sale de prueba. Nunca lo tapes con un difuminado: emborrona la imagen y se nota.
+
+## 2. Cada prueba, con tres cambios de verdad
+Con otro título y nada más, Instagram lo toma por repetido. Cada prueba lleva al menos tres cambios de esta lista, y dos pruebas seguidas de la misma cuenta no llevan la misma receta.
+
+Los que más pesan, por orden:
+1. Otro arranque. Si el vídeo tiene otro hook grabado, ese. Si no, subes al principio la frase más fuerte de dentro, o haces que el vídeo empiece a mitad de una frase fuerte. Corta siempre en un silencio: saca la transcripción palabra a palabra y comprueba que el corte no se come una palabra.
+2. Otro orden. Quitas los primeros 10 a 20 segundos, quitas un trozo aburrido del medio que no hace falta para entenderlo o cambias el orden de los trozos.
+3. Título nuevo, grande y con pinta de Instagram: letra del sistema, a 70 px o más en un vídeo de 1080 de ancho, con la caja pegada a la letra. Píntalo en un PNG transparente de 1080x1920 (con una página HTML y un navegador sin ventana, para que los emojis salgan bien) y ponlo encima con ffmpeg.
+
+Capas extra, que solas no sirven: velocidad 1,05, zoom 1,05, un retoque de color o un leve cambio de tono de voz.
+
+## 3. Lo que no se hace
+- El título va entre el 15 % y el 65 % del alto (entre y=285 e y=1250 en 1080x1920): abajo lo tapa la descripción y arriba lo recorta el feed. Nunca encima de la cara.
+- El título se va en un cambio de plano. Si el original ya traía un título quemado, el nuevo dura lo mismo o quitas ese trozo: nunca se ve el viejo a medias.
+- Nada de tapas grandes de color para tapar cosas.
+- Antes de dar una versión por buena, compara sus 3 primeros segundos con lo publicado. Si arrancan igual, no vale.
+
+## 4. Revisar antes de enseñármelo
+- Saca una hoja con los fotogramas de 0; 0,5; 1; 2 y 3 segundos y escucha el arranque.
+- Comprueba que el vídeo sale a 1080x1920, sin negro al principio y con el audio entero.
+- Me enseñas la lista antes de programar: vídeo, cambios de cada versión, día y hora. Programas cuando te diga que sí.
+
+## 5. El ritmo
+- Empieza con una prueba al día por cuenta. Si funcionan, se sube. Yo llego a seis al día en mi cuenta.
+- Si un vídeo tiene varios hooks, salen todos, cada uno con cambios distintos y con al menos 10 días entre uno y otro.
+- Los vídeos que se parecen mucho, al menos 2 días separados. Cada versión sale una sola vez por cuenta.
+
+## 6. Programar en Metricool
+- En Instagram va como reel de prueba (trial reel). En la misma publicación puedes meter TikTok y Facebook, cada uno con su título.
+- Si el vídeo está hecho con IA, se declara.
+- La hora, la del mapa de calor de esa cuenta en Metricool.
+- El texto, corto: la primera línea engancha sin contar el final, y si el vídeo dice "comenta X", la misma palabra con la frase entera.
+- Metricool necesita el vídeo en un enlace público. Lo subes un momento a Drive y, cuando Metricool ya tiene su copia, lo quitas.
+
+## 7. Después
+- Apuntas cada prueba en el registro de la cuenta.
+- A los 7 días miras sus visualizaciones. Las que doblen la media de la cuenta me las marcas como ganadoras: sirven de base para guiones nuevos y para ver qué cambios funcionan en esa cuenta.</pre></details>
+    <div class="otras">
+      <h2>Otras gratis</h2>
+      <div class="indice">
+      <a data-f="ventas gratis" href="../informe/"><span class="palabra">INFORME</span><span class="que"><b>El informe del mes de cada cliente: qué funcionó y qué probar.</b>Skill</span><span class="cuanto gratis">Gratis</span></a>
+      <a data-f="ventas gratis" href="../caso/"><span class="palabra">CASO</span><span class="que"><b>El caso de éxito de cada cliente, guardado desde el primer día.</b>Skill</span><span class="cuanto gratis">Gratis</span></a>
+      <a data-f="organizacion gratis" href="../cliente/"><span class="palabra">CLIENTE</span><span class="que"><b>Un cliente nuevo dado de alta en Notion y en Drive.</b>Skill</span><span class="cuanto gratis">Gratis</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="pie">
+  <div class="wrap">
+    <span>Mikel Serrano, Vitoria-Gasteiz</span>
+    <nav aria-label="Pie">
+      <a href="https://www.instagram.com/mikelserranoagencia/">Instagram</a>
+      <a href="https://www.youtube.com/@mikelserranoagencia">YouTube</a>
+      <a href="https://upkontent.com">UpKontent</a>
+      <a href="../aviso-legal/">Aviso legal</a>
+      <a href="../privacidad/">Privacidad</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/web.js?v=cd203a94" defer></script>
+<script src="../assets/mascota.js?v=aa38b7fa" defer></script>
+</body>
+</html>
