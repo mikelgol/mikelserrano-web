@@ -277,3 +277,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .llamada-prueba{margin:30px 0 0;padding-top:20px;border-top:1px solid var(--noche-3);color:var(--niebla);font-size:16px}
 @media (max-width:760px){.boton.grande{width:100%}}
 .llamada-accion{margin-top:30px}.llamada-accion .nota{margin-top:14px;max-width:52ch}
+
+/* Portada nueva (29/11/2026, Mikel: que se vea primero lo que quiere vender, más visual y fácil de seguir).
+   Tres caminos con icono; el muro de palabras baja a "¿Vienes de un vídeo?" */
+.portada .llamada-eti{margin-bottom:22px}
+.portada-botones{margin-top:34px}
+.caminos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(48px,7vw,84px)}
+.camino{display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 60%),var(--noche-2);box-shadow:0 0 0 1px var(--noche-3);transition:transform 220ms cubic-bezier(.2,.7,0,1),box-shadow 220ms}
+.camino:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(92,192,255,.5),0 18px 40px rgba(30,155,240,.18)}
+.camino .icono{width:66px;height:66px;margin-bottom:8px;border-radius:20px;display:grid;place-items:center;font-size:34px;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.2),rgba(255,255,255,.03) 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 26px rgba(0,0,0,.4)}
+.camino .paso{font-size:13px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--sombra)}
+.camino h2{font-size:clamp(23px,2.1vw,28px);line-height:1.15;letter-spacing:-.02em;font-weight:700}
+.camino p{margin:0;flex:1;color:var(--niebla);font-size:16px}
+.camino .ir{margin-top:10px;font-weight:700;color:var(--azul-vivo)}
+.camino .ir::after{content:" →"}
+.camino.destaca{background:radial-gradient(120% 120% at 100% 0%,rgba(30,155,240,.32),transparent 60%),var(--noche-2);box-shadow:0 0 0 1px rgba(92,192,255,.45),0 20px 50px rgba(30,155,240,.2)}
+.camino.destaca .paso{color:var(--azul-vivo)}
+@media (max-width:860px){.caminos{grid-template-columns:1fr}.portada-botones .boton{flex:1}}
+.carta .cuanto.azul{color:var(--azul-vivo)}
+.carta a{grid-template-columns:34% minmax(0,1fr) 170px}
+.palabras .muro-palabras{margin-top:0;font-size:clamp(24px,3.4vw,46px)}
