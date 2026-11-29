@@ -1,0 +1,1760 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"></head><body><p style="max-width:860px;margin:16px auto 0;padding:0 20px;font:15px -apple-system,sans-serif"><a href="../../" style="color:#1479bf">Mikel Serrano</a> · <a href="../" style="color:#1479bf">Volver a ANUNCIOS</a></p>
+<title>Manual de Meta Ads</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+
+<style>
+  /* Siempre en claro, con los colores y las letras de la guía HAS (Mikel, 28/11/2026):
+     Archivo para títulos, Source Sans 3 para leer, azul UpKontent como acento. */
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --display: 'Archivo', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    --body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+    --ground: #f5f6f8;
+    --surface: #FFFFFF;
+    --surface-2: #eef2f8;
+    --line: #e2e5ec;
+    --line-soft: #eceef3;
+    --ink: #15161d;
+    --ink-2: #3a3e4c;
+    --ink-3: #5f6374;
+    --accent: #1479bf;
+    --accent-soft: #e3f0fa;
+    --good: #1B7148;
+    --good-soft: #E3F1E9;
+    --bad: #A62F2F;
+    --bad-soft: #FAE7E6;
+    --warn: #8A5F0D;
+    --warn-soft: #FAEED6;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px 88px; }
+
+  /* ---------- masthead ---------- */
+
+  .masthead { padding: 60px 0 28px; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 16px;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(34px, 6vw, 52px);
+    font-weight: 600;
+    letter-spacing: -.025em;
+    line-height: 1.05;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+
+  .standfirst { max-width: 54ch; color: var(--ink-2); font-size: 17.5px; margin: 0; }
+
+  .source-line {
+    margin: 20px 0 0;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+
+  /* ---------- nav ---------- */
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--ground) 90%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 9px 20px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .nav a {
+    flex: 0 0 auto;
+    font-family: var(--display);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink-3);
+    padding: 6px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: color .15s, background .15s;
+  }
+
+  .nav a:hover,
+  .nav a:focus-visible { color: var(--accent); background: var(--accent-soft); }
+
+  /* ---------- sections ---------- */
+
+  section { scroll-margin-top: 56px; padding-top: 52px; }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .sec-head .tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  h2 {
+    font-family: var(--display);
+    font-size: clamp(23px, 3.2vw, 30px);
+    font-weight: 600;
+    letter-spacing: -.02em;
+    margin: 0;
+    flex: 1;
+  }
+
+  h3 {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 34px 0 12px;
+  }
+
+  p { margin: 0 0 10px; max-width: 62ch; }
+  p:last-child { margin-bottom: 0; }
+  .lede { color: var(--ink-2); margin-top: 14px; font-size: 15.5px; }
+
+  strong { font-weight: 640; }
+
+  /* ---------- reglas ---------- */
+
+  .rules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 34px;
+  }
+
+  .rule { background: var(--surface); padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .rule .n { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; color: var(--accent); }
+  .rule .t { font-family: var(--display); font-size: 16px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
+  .rule .d { font-size: 13.5px; color: var(--ink-3); line-height: 1.4; }
+
+  /* ---------- cards ---------- */
+
+  .grid { display: grid; gap: 12px; margin-top: 14px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 17px 19px;
+  }
+
+  .card h4 {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 7px;
+    letter-spacing: -.015em;
+  }
+
+  .card p { font-size: 14.5px; color: var(--ink-2); }
+
+  .card .kicker {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    display: block;
+    margin-bottom: 9px;
+  }
+
+  /* ---------- pull ---------- */
+
+  .pull {
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 20px 22px;
+  }
+
+  .pull .big {
+    font-family: var(--display);
+    font-size: clamp(19px, 3.2vw, 26px);
+    font-weight: 600;
+    letter-spacing: -.025em;
+    line-height: 1.2;
+    margin: 0;
+    max-width: 30ch;
+    text-wrap: balance;
+  }
+
+  .pull .sub { margin: 11px 0 0; font-size: 14.5px; color: var(--ink-2); }
+
+  blockquote {
+    margin: 16px 0 0;
+    padding-left: 16px;
+    border-left: 2px solid var(--line);
+    color: var(--ink-3);
+    font-size: 14.5px;
+    font-style: italic;
+    max-width: 60ch;
+  }
+
+  blockquote cite {
+    display: block;
+    margin-top: 7px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-style: normal;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- tables ---------- */
+
+  .table-scroll { overflow-x: auto; margin-top: 14px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 14.5px;
+  }
+
+  th {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-align: left;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+
+  td { padding: 12px 16px; border-bottom: 1px solid var(--line-soft); vertical-align: top; color: var(--ink-2); }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { color: var(--ink); font-weight: 600; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* ---------- chips ---------- */
+
+  .chip {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .chip-good { background: var(--good-soft); color: var(--good); }
+  .chip-bad { background: var(--bad-soft); color: var(--bad); }
+  .chip-warn { background: var(--warn-soft); color: var(--warn); }
+  .chip-acc { background: var(--accent-soft); color: var(--accent); }
+
+  /* ---------- listas ---------- */
+
+  .dd { border-top: 3px solid var(--line); }
+  .dd.yes { border-top-color: var(--good); }
+  .dd.no { border-top-color: var(--bad); }
+
+  .card ul { margin: 0; padding-left: 17px; }
+  .card li { font-size: 14.5px; color: var(--ink-2); margin-bottom: 7px; }
+  .card li:last-child { margin-bottom: 0; }
+
+  .check {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .check li { background: var(--surface); padding: 12px 18px; display: flex; gap: 14px; align-items: baseline; font-size: 14.5px; color: var(--ink-2); }
+  .check li b { font-family: var(--mono); font-size: 12px; color: var(--accent); flex: 0 0 auto; }
+
+  /* ---------- escalera ---------- */
+
+  .ladder { display: flex; flex-direction: column; gap: 4px; margin-top: 16px; }
+
+  .step {
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 13px 16px;
+  }
+
+  .step .lvl { font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .step .name { font-family: var(--display); font-size: 15.5px; font-weight: 600; letter-spacing: -.015em; }
+  .step .when { font-size: 13.5px; color: var(--ink-3); margin-top: 2px; line-height: 1.4; }
+  .step .meter { display: flex; gap: 3px; }
+  .step .meter i { width: 6px; height: 19px; border-radius: 2px; background: var(--line); display: block; }
+  .step .meter i.on { background: var(--accent); }
+  .step-now { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* ---------- calculadoras ---------- */
+
+  .calc { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+
+  .calc-head {
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .calc-head .title { font-family: var(--display); font-size: 15.5px; font-weight: 600; letter-spacing: -.015em; }
+  .calc-head .hint { font-size: 13px; color: var(--ink-3); }
+
+  .calc-body { padding: 18px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 20px; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+
+  .field label { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+
+  .field input {
+    font-family: var(--mono);
+    font-size: 19px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    background: var(--ground);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 9px 12px;
+    width: 100%;
+    -moz-appearance: textfield;
+  }
+
+  .field input::-webkit-outer-spin-button,
+  .field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+
+  .out {
+    border-top: 1px solid var(--line);
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 18px;
+    background: var(--surface-2);
+  }
+
+  .stat { display: flex; flex-direction: column; gap: 3px; }
+  .stat .k { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .stat .v { font-family: var(--mono); font-size: clamp(25px, 4.6vw, 34px); font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .stat .n { font-size: 12.5px; color: var(--ink-3); line-height: 1.35; }
+
+  .verdict {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 14.5px;
+    color: var(--ink-2);
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+  }
+
+  /* ---------- footer ---------- */
+
+  footer { margin-top: 64px; padding-top: 26px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
+  footer a { color: var(--accent); }
+  footer .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 26px; }
+  footer h5 { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 9px; color: var(--ink-3); }
+  footer ul { margin: 0; padding-left: 16px; }
+  footer li { margin-bottom: 5px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+
+  /* Etiquetas y títulos con la letra de HAS (antes en monoespaciada y Avenir) */
+  h1, h2 { font-weight: 900; letter-spacing: -.02em; }
+  .card h4, .rule .t, .pull .big, .step .name, .calc-head .title { font-weight: 800; }
+  .eyebrow, .sec-head .tag, h3, .card .kicker, .rule .n, th, .chip, .field label,
+  .stat .k, footer h5, blockquote cite, .source-line {
+    font-family: var(--display); font-weight: 700;
+  }
+  .nav a { font-weight: 700; }
+</style>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#guiones">Guiones</a>
+    <a href="#copies">Copies</a>
+    <a href="#config">Configuración</a>
+    <a href="#presupuesto">Presupuesto</a>
+    <a href="#estructura">Estructura</a>
+    <a href="#escalado">Escalado</a>
+    <a href="#destino">Destino</a>
+    <a href="#formulario">Formulario</a>
+    <a href="#metricas">Métricas</a>
+    <a href="#delegar">Delegar</a>
+    <a href="#agosto2026">La plataforma</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Manual de trabajo</p>
+    <h1>Manual de Meta Ads</h1>
+    <p class="standfirst">Cómo montar, leer y rotar campañas de captación para negocios locales. Escrito para agencias que gestionan cuentas de cliente.</p>
+    <div class="source-line">
+      <span>11 partes · de los guiones a la lectura de resultados</span>
+      <span>Con dos calculadoras</span>
+      <span>Agosto de 2026</span>
+    </div>
+
+    <div class="rules">
+      <div class="rule">
+        <span class="n">01</span>
+        <span class="t">Presupuesto ÷ 4</span>
+        <span class="d">Anuncios activos. Con 10 €/día son 3, no 6.</span>
+      </div>
+      <div class="rule">
+        <span class="n">02</span>
+        <span class="t">La primera frase segmenta</span>
+        <span class="d">No hay gancho viral. Y desde Andromeda es el mecanismo de targeting.</span>
+      </div>
+      <div class="rule">
+        <span class="n">03</span>
+        <span class="t">Rotar rápido o pagar de más</span>
+        <span class="d">Biblioteca siempre por delante.</span>
+      </div>
+      <div class="rule">
+        <span class="n">04</span>
+        <span class="t">Coste por lead manda</span>
+        <span class="d">Más frecuencia y máximo contra 7 días.</span>
+      </div>
+      <div class="rule">
+        <span class="n">05</span>
+        <span class="t">Empezar por formulario</span>
+        <span class="d">La landing con VSL es el escalón 4.</span>
+      </div>
+      <div class="rule">
+        <span class="n">06</span>
+        <span class="t">Excluir tus seguidores</span>
+        <span class="d">Y Advantage de audiencia desactivado.</span>
+      </div>
+      <div class="rule">
+        <span class="n">07</span>
+        <span class="t">Consolidar por defecto</span>
+        <span class="d">Conjunto nuevo solo si cambia audiencia, ciudad o destino. Salvo test contra ganadores.</span>
+      </div>
+      <div class="rule">
+        <span class="n">08</span>
+        <span class="t">Hasta 50 €/día se dobla de golpe</span>
+        <span class="d">Y +20 % arriba. Dos tramos de la misma curva, no reglas rivales.</span>
+      </div>
+      <div class="rule">
+        <span class="n">09</span>
+        <span class="t">A lo que no funciona no se le echa dinero</span>
+        <span class="d">Se abre campaña nueva con creativos frescos.</span>
+      </div>
+      <div class="rule">
+        <span class="n">10</span>
+        <span class="t">La fase de aprendizaje no decide nada</span>
+        <span class="d">Lo que decide es cuántos leads necesitas para cerrar uno.</span>
+      </div>
+      <div class="rule">
+        <span class="n">11</span>
+        <span class="t">El tramo más bajo lo recoge todo</span>
+        <span class="d">Pon uno que descualifique y un claim con tu suelo real.</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =============== GUIONES =============== -->
+  <section id="guiones">
+    <div class="sec-head">
+      <h2>Guiones</h2>
+      <span class="tag">Parte 1</span>
+    </div>
+
+    <div class="pull">
+      <p class="big">5 guiones de vídeo + 3 creatividades estáticas</p>
+      <p class="sub">Batería de arranque, <strong>independiente del presupuesto</strong> — con 100-150 €/día, el doble. El presupuesto cambia la velocidad a la que se queman, no cuántos necesitas guardados. Las estáticas no son relleno: refuerzan el vídeo por el otro lado.</p>
+    </div>
+
+    <h3>Ángulo · Formato · Hook — no son lo mismo</h3>
+
+    <div class="grid g3">
+      <div class="card">
+        <span class="kicker">Ángulo</span>
+        <h4>A quién le hablas</h4>
+        <p>Apellido al nicho: «negocios físicos <strong>que</strong> invierten más de 1.000 €/mes». Cada apellido es un ángulo.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Formato</span>
+        <h4>Cómo lo cuentas</h4>
+        <p>Un mismo ángulo se prueba en varios formatos.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Hook</span>
+        <h4>La primera frase</h4>
+        <p>Un guion = un ángulo + un formato + un hook. Nunca el mismo vídeo con tres hooks a la vez.</p>
+      </div>
+    </div>
+
+    <p class="lede"><strong>Ángulos a testear: todos los que tengas.</strong> El límite no es criterio, es presupuesto.</p>
+
+    <h3>Los cuatro formatos que funcionan</h3>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Formato</th>
+            <th>Cómo se construye</th>
+            <th>Coste</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Corto directo<br><span class="chip chip-acc">15-20 s</span></td>
+            <td>Primera frase segmenta → 30 s de solución o transformación con prueba social → «rellena el formulario».</td>
+            <td class="num">15-20 min</td>
+          </tr>
+          <tr>
+            <td>Conversacional</td>
+            <td>Dos personas. «Oye, ¿cómo has hecho para…?»</td>
+            <td class="num">Medio</td>
+          </tr>
+          <tr>
+            <td>Storytelling A → B<br><span class="chip chip-good">Rey en local</span></td>
+            <td>Caso de éxito con capturas del antes, cifras y clips de la grabación. <strong>Con desglose vídeo a vídeo</strong> — ver abajo.</td>
+            <td class="num">Alto</td>
+          </tr>
+          <tr>
+            <td>Pregunta falsa</td>
+            <td>Cualificada, no viral. Dolor común sí; tema que interese a todos, no.</td>
+            <td class="num">Bajo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pull">
+      <p class="big">En un anuncio no hay gancho viral. La primera frase segmenta y punto.</p>
+      <p class="sub">Es «eres tal y quieres tal»: aburrido a propósito y dirigido justo a quien quieres. Cien por cien anuncio. Esto es lo contrario de lo que haces en orgánico y es donde más fácil es equivocarse — <strong>un anuncio aburrido que segmenta bien rinde más que uno brillante que para a todo el mundo.</strong></p>
+    </div>
+
+    <h3>El desglose vídeo a vídeo</h3>
+
+    <div class="pull">
+      <p class="big">Tres números raros se creen. Un número redondo y grande, no.</p>
+      <p class="sub">Un anuncio de un bar que dice «más de un millón de visualizaciones» no se lo cree nadie. El mismo anuncio diciendo que el vídeo del menú del día hizo <strong>77.000</strong>, el de la barra <strong>54.000</strong> y otro <strong>36.000</strong>, sí. Un número redondo suena a marketing; tres números concretos y raros suenan a captura de pantalla.</p>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <span class="kicker">La estructura completa</span>
+      <ul>
+        <li>Pregunta con un negocio poco glamuroso y una cifra que parece imposible</li>
+        <li>«Pues es exactamente lo que ha pasado con X»</li>
+        <li><strong>Desglose vídeo a vídeo</strong>, con números reales sacados de la cuenta</li>
+        <li>Qué cambió de verdad en el negocio, no en las métricas</li>
+        <li>CTA</li>
+      </ul>
+    </div>
+
+    <h3>Los seis fallos más repetidos al escribirlos</h3>
+
+    <div class="grid g2">
+      <div class="card dd no">
+        <span class="kicker">Quitar</span>
+        <ul>
+          <li><strong>Storytelling sin contexto.</strong> Si abres con una peluquería, el que no lo es no se ve reflejado. Di a quién hablas antes de la historia.</li>
+          <li><strong>«Lo importante no son los seguidores…»</strong> Estructura quemada, genera rechazo.</li>
+          <li><strong>Grabar siempre en casa.</strong> Los planos se agotan.</li>
+        </ul>
+      </div>
+      <div class="card dd yes">
+        <span class="kicker">Meter</span>
+        <ul>
+          <li><strong>Cifras de dinero, no solo visitas.</strong> Reconocimiento <em>y</em> dinero pega mucho más fuerte.</li>
+          <li><strong>Uno tipo directo:</strong> «si estás viendo este anuncio, sé que…». Siempre tiene que haber uno.</li>
+          <li><strong>Exteriores.</strong> El plano que funciona se repite, aunque sea el mismo guion.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>De dónde salen los ángulos</h3>
+
+    <div class="grid g2">
+      <div class="card">
+        <h4>Biblioteca de anuncios ajena</h4>
+        <p>Misma investigación que en orgánico, estructuras distintas. <strong>Un anuncio ajeno es bueno si lleva semanas corriendo <em>y</em> es de un referente.</strong> Lo primero solo no vale: cualquiera deja un anuncio un mes sin mirarlo.</p>
+      </div>
+      <div class="card">
+        <h4>Validar gratis con el orgánico</h4>
+        <p>De cada 10 vídeos orgánicos, 3 pueden ser anuncios infiltrados. Si funciona en orgánico se le mete publi; si no, ni se testea.</p>
+        <p><strong>«Funcionar» no es viralidad, es interacción.</strong> 700 visitas con 15 comentarios es buen vídeo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== COPIES =============== -->
+  <section id="copies">
+    <div class="sec-head">
+      <h2>Copies</h2>
+      <span class="tag">Parte 2</span>
+    </div>
+
+    <p class="lede">Solo si el anuncio va a formulario o landing. Impulsando una publicación orgánica, el copy es la descripción del post.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Campo</th>
+            <th>Qué va</th>
+            <th>Ejemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Título<br><span class="chip chip-warn">&lt; 40 car.</span></td>
+            <td>Promesa o diferenciador, en lenguaje de búsqueda.</td>
+            <td><em>Ventas predecibles en 90 días</em></td>
+          </tr>
+          <tr>
+            <td>Descripción</td>
+            <td><strong>Solo escasez.</strong> Nada más.</td>
+            <td><em>2 plazas disponibles</em></td>
+          </tr>
+          <tr>
+            <td>Texto principal</td>
+            <td>El deseo y el dolor.</td>
+            <td><em>«¿Has gastado dinero en agencias, campañas o cursos y sientes que nada termina de funcionar? Lo que necesitas no son piezas sueltas, sino un sistema completo: contenido que atrae, anuncios que convierten y un embudo que vende solo. Y en 90 días lo puedes tener montado. Rellena el formulario y hablamos.»</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pull">
+      <p class="big">2 títulos · 1 texto · 1 descripción, para todo el conjunto</p>
+      <p class="sub">Se activan las variantes de IA de Meta y se deja optimizar: los títulos que genera son buenos. No escribas un copy por anuncio.</p>
+    </div>
+  </section>
+
+  <!-- =============== CONFIG =============== -->
+  <section id="config">
+    <div class="sec-head">
+      <h2>Configuración</h2>
+      <span class="tag">Parte 3</span>
+    </div>
+
+    <h3>Lo que hay que tener creado</h3>
+
+    <ul class="check">
+      <li><b>01</b><span><strong>Página de Facebook.</strong> Si es nueva, acepta las condiciones dentro o da error sin explicación.</span></li>
+      <li><b>02</b><span><strong>Cuenta publicitaria en hora de Madrid y euro.</strong> <span class="chip chip-bad">No se cambia después</span></span></li>
+      <li><b>03</b><span><strong>Cuenta de Instagram</strong> asociada.</span></li>
+      <li><b>04</b><span><strong>WhatsApp Business</strong> verificado.</span></li>
+      <li><b>05</b><span>Acceso a cuentas de cliente <strong>como persona, no como socio</strong>. Como socio se mezcla todo dentro de tu portfolio.</span></li>
+    </ul>
+
+    <h3>Los tres niveles</h3>
+
+    <div class="grid g3">
+      <div class="card">
+        <span class="kicker">Campaña</span>
+        <h4>Nombre y presupuesto</h4>
+        <p>Quién la lleva + tipo + concreción:<br><span class="num">ANA · Captación · Verano</span></p>
+        <p><strong>No se toca nada más.</strong></p>
+      </div>
+      <div class="card">
+        <span class="kicker">Conjunto</span>
+        <h4>Nunca mezcles destinos</h4>
+        <p>Sitio web + formulario en la misma campaña siempre optimiza a formulario, y de la landing no aprendes nada. Si quieres las dos, duplica el conjunto.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Anuncio</span>
+        <h4>Crear, nunca reutilizar</h4>
+        <p>Siempre «crear anuncio», nunca «usar publicación existente».</p>
+      </div>
+    </div>
+
+    <h3>Las tres trampas de la segmentación</h3>
+
+    <div class="grid g3">
+      <div class="card dd no">
+        <h4>Advantage+ de audiencia</h4>
+        <p>Va <strong>desactivado</strong> y hay que <strong>verificar arriba que lo está</strong>. Si no, cierras una ciudad y te sirve el anuncio en la de al lado.</p>
+      </div>
+      <div class="card dd no">
+        <h4>El rango «65+»</h4>
+        <p>Deja la edad abierta hasta 65+ y <strong>el Advantage se reactiva solo</strong>. Cierra el rango.</p>
+      </div>
+      <div class="card dd no">
+        <h4>No excluir tus seguidores</h4>
+        <p>Solo se puede <strong>desde el administrador</strong>, no desde Meta Business. Quien ya te sigue te ve el perfil: es dinero quemado.</p>
+      </div>
+    </div>
+
+    <p class="lede"><strong>Ubicaciones sí en Advantage.</strong> Género, no segmentes salvo que más del 90 % de tus ventas sean de uno.</p>
+
+    <div class="pull">
+      <p class="big">Mismo nombre en Drive, en el guion y en el anuncio</p>
+      <p class="sub">Sin esto no lees nada dentro de un mes. Y <strong>los perdedores no se eliminan</strong>: se dejan publicados y desactivados, ya aprobados, listos con un clic.</p>
+    </div>
+  </section>
+
+  <!-- =============== PRESUPUESTO =============== -->
+  <section id="presupuesto">
+    <div class="sec-head">
+      <h2>Presupuesto y rotación</h2>
+      <span class="tag">Parte 4</span>
+    </div>
+
+    <div class="pull">
+      <p class="big">Presupuesto diario ÷ 4 = anuncios activos</p>
+      <p class="sub">Por debajo de 4-5 €/día un anuncio no da señal. <strong>Techo por conjunto: 5 activos</strong> — con más presupuesto se abren conjuntos, no se apilan anuncios. Y se escala <strong>por ciudad</strong>: campaña localizada nueva = anuncios nuevos. Una ciudad de 350.000 habitantes se satura mucho más rápido que una de seis millones.</p>
+    </div>
+
+    <div class="calc">
+      <div class="calc-head">
+        <span class="title">Calculadora de rotación</span>
+        <span class="hint">Cuántos anuncios aguanta tu presupuesto</span>
+      </div>
+      <div class="calc-body">
+        <div class="field">
+          <label for="budget">Presupuesto € / día</label>
+          <input type="number" id="budget" value="10" min="1" max="1000" step="1">
+        </div>
+        <div class="field">
+          <label for="library">Creativos en biblioteca</label>
+          <input type="number" id="library" value="8" min="0" max="200" step="1">
+        </div>
+      </div>
+      <div class="out">
+        <div class="stat">
+          <span class="k">Anuncios activos</span>
+          <span class="v" id="o-ads">2-3</span>
+          <span class="n" id="o-sets">1 conjunto</span>
+        </div>
+        <div class="stat">
+          <span class="k">€ / anuncio / día</span>
+          <span class="v" id="o-each">4,00 €</span>
+          <span class="n" id="o-each-note">Suficiente para testear</span>
+        </div>
+        <div class="stat">
+          <span class="k">Rondas de rotación</span>
+          <span class="v" id="o-rounds">3</span>
+          <span class="n">Antes de quedarte seco</span>
+        </div>
+        <div class="verdict" id="o-verdict"></div>
+      </div>
+    </div>
+
+    <h3>Cómo se rota</h3>
+
+    <div class="grid g3">
+      <div class="card">
+        <h4>Una semana</h4>
+        <p>Lo que no funciona se frena en una semana. Sin periodo de gracia.</p>
+      </div>
+      <div class="card">
+        <h4>Uno cae, uno entra</h4>
+        <p>El anuncio nuevo se enciende cuando otro se cae. Hasta que los tres activos sean ganadores.</p>
+      </div>
+      <div class="card">
+        <h4>Biblioteca nunca a cero</h4>
+        <p>Sin creativos que meter, la campaña se degrada esperando a que alguien grabe.</p>
+      </div>
+    </div>
+
+    <h3>Qué es una variación de verdad</h3>
+
+    <p class="lede">Cuando un ganador se quema por frecuencia, la tentación es cambiarle el título y relanzarlo. <strong>Eso no es una variación.</strong></p>
+
+    <p class="lede">Si le agregas un título no ha cambiado nada. Para quien ya lo vio sigue siendo exactamente el mismo anuncio con un texto encima.</p>
+
+    <p class="lede">Una variación real <strong>cambia uno de los tres bloques y conserva el que ganó</strong>. El paso previo es el que se salta todo el mundo: averiguar qué fue exactamente lo ganador. Sin eso no sabes qué conservar y estás tirando dados.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Si funcionó…</th>
+            <th>Conservas</th>
+            <th>Cambias</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>El guion</td><td>El guion</td><td>El formato</td></tr>
+          <tr><td>El formato</td><td>El formato</td><td>El guion</td></tr>
+          <tr><td>El hook</td><td>El hook</td><td>El cuerpo</td></tr>
+          <tr><td>El cuerpo</td><td>El cuerpo</td><td>El hook</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card dd no">
+      <span class="kicker">Y aun así</span>
+      <h4>A nivel local, mejor no reciclar</h4>
+      <p>Sale más a cuenta estudiar qué funcionó y <strong>grabar de nuevo</strong>. Reciclar con cambios menores solo compensa con mucho presupuesto y a escala nacional, y aun así depende de la frecuencia que llevara el anuncio.</p>
+      <p><strong>Una variación bien hecha:</strong> si lo que ganaba era un plano tirando unas piezas sobre la mesa, lo repites cambiando el producto — no el título.</p>
+    </div>
+  </section>
+
+  <!-- =============== ESTRUCTURA =============== -->
+  <section id="estructura">
+    <div class="sec-head">
+      <h2>Campaña, conjunto y anuncio</h2>
+      <span class="tag">Parte 5</span>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Nivel</th>
+            <th>Controla</th>
+            <th>No controla</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Campaña</td>
+            <td>El objetivo — lo único irreversible una vez lanzada.</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Conjunto</td>
+            <td>Audiencia, ciudad, ubicaciones, calendario, destino y <strong>el presupuesto</strong>.</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Anuncio</td>
+            <td>Solo el creativo: vídeo, copy, título, CTA.</td>
+            <td><strong>El dinero.</strong> No se puede asignar presupuesto a un anuncio concreto</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>La regla de decisión</h3>
+
+    <div class="grid g3">
+      <div class="card">
+        <span class="kicker">Cambia el creativo</span>
+        <h4>Anuncio nuevo</h4>
+        <p>Mismo conjunto. Es la mayoría de los casos.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Cambia audiencia, ciudad o destino</span>
+        <h4>Conjunto nuevo</h4>
+        <p>Misma campaña, siempre.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Cambia el objetivo</span>
+        <h4>Campaña nueva</h4>
+        <p>Lo único que obliga de verdad.</p>
+      </div>
+    </div>
+
+    <div class="pull">
+      <p class="big">Por defecto no se abre nada. Se consolida.</p>
+      <p class="sub"><strong>Meta ya te protege de pujar contra ti mismo</strong>, y lo hace a nivel de página: cuando dos anuncios tuyos van a entrar en la misma subasta, elige el de mayor <em>total value</em> y el otro no entra. Eso pasa igual dentro de una campaña que entre campañas distintas, así que <strong>lo de «te encareces el CPM solo» no es el motivo real.</strong></p>
+      <p class="sub"><strong>El coste real de fragmentar son dos cosas:</strong> el anuncio que pierde el desempate <em>no se entrega</em> — no llega a gastar su presupuesto ni sale de aprendizaje — y partes en dos una señal de conversión que ya iba justa.</p>
+    </div>
+
+    <div class="pull">
+      <p class="big">¿La data que recoge esto suma al avatar, o es otro avatar y me va a hacer equivocarme?</p>
+      <p class="sub">Es la pregunta que decide. Si suma, mismo sitio. Si contamina, se separa. Vendiendo un champú a mujeres de 45 a 55 y un suavizante de la misma línea: misma campaña, el público es el mismo. Una crema para mujer y otra para hombre: campañas distintas.</p>
+      <p class="sub"><strong>Y una segunda razón, que no es de rendimiento sino de estructura:</strong> aunque hoy no lo necesites, separa lo que mañana vas a querer comparar. Si algún día quieres saber si funciona mejor en un país que en otro, o vender por regiones porque el cliente sube presupuesto, tenerlo ya separado te ahorra rehacerlo. Hay cuentas grandes que trabajan con 12-15 campañas justo por esto.</p>
+    </div>
+
+    <h3>Cuando Meta concentra todo el presupuesto en un anuncio malo</h3>
+
+    <p class="lede">Pasa siempre y no es fallo tuyo. Meta elige pronto con señal escasa y se queda enganchado; un anuncio nuevo entra con tasa de acción estimada cero y no compite contra uno con historial. De ahí que veas uno con todo el gasto y otros con 0,85 €.</p>
+
+    <div class="grid g2">
+      <div class="card dd no">
+        <span class="kicker">Antes de tocar nada</span>
+        <h4>Diagnostica</h4>
+        <ul>
+          <li><strong>Un anuncio con menos de ~20 € de gasto no ha sido malo: no ha sido probado.</strong> No lo juzgues.</li>
+          <li>Mira si el que acapara está agotado: <strong>máximo contra últimos 7 días</strong>. Si empezó a 5 € y va a 22 €, no es malo, está muerto y se come el presupuesto de todos.</li>
+        </ul>
+      </div>
+      <div class="card dd yes">
+        <span class="kicker">Solución 1 — la buena</span>
+        <h4>Apaga el que acapara</h4>
+        <p>El presupuesto se redistribuye solo entre los demás en 2-3 días. Un clic, cero fragmentación. Resuelve la mayoría de los casos.</p>
+      </div>
+    </div>
+
+    <div class="card dd no" style="margin-top:12px">
+      <span class="kicker">Solución 2 — desde julio de 2026</span>
+      <h4>Push Delivery to This Ad</h4>
+      <p>Le dedicas <strong>un porcentaje del presupuesto del conjunto a un anuncio concreto</strong> durante unos días, para que se entregue en vez de quedar enterrado por el ganador que el algoritmo ya prefiere. Es la respuesta de Meta al problema y hace innecesario casi todo lo que se hacía antes.</p>
+      <ul>
+        <li><strong>No reinicia la fase de aprendizaje</strong>: lanzas dentro de un conjunto ya establecido, no duplicas nada.</li>
+        <li>Está en <span class="num">Ad Setup → Multi-Advertiser Ads → ajustes adicionales</span>, bajo la programación del anuncio. <strong>Viene desactivado.</strong></li>
+        <li>Necesitas <strong>al menos 2 anuncios</strong> en el conjunto. La interfaz recomienda 7 días; el techo real son 30.</li>
+        <li><strong>No empujes dos anuncios a la vez</strong> en el mismo conjunto: rompe la entrega.</li>
+      </ul>
+      <p>Disponible en prácticamente todas las cuentas desde el <strong>10 de julio de 2026</strong>. Si no lo ves, comprueba que tienes dos anuncios en el conjunto.</p>
+    </div>
+
+    <div class="card dd no" style="margin-top:12px">
+      <span class="kicker">Solución 3 — el apaño de antes</span>
+      <h4>Conjunto de test aparte</h4>
+      <p>Solo si no tienes Push Delivery disponible. <strong>Ha dejado de ser la respuesta por defecto.</strong></p>
+      <ul>
+        <li>El presupuesto tiene que estar <strong>a nivel de conjunto</strong>. Con presupuesto de campaña activo, Meta vuelve a decidir el reparto y tienes el mismo problema un nivel más arriba: desactívalo o pon <strong>límite mínimo de gasto por conjunto</strong>.</li>
+        <li>Techo: <strong>25 % del gasto diario total</strong> al conjunto de test.</li>
+        <li>Misma campaña, misma audiencia, mismo destino.</li>
+        <li>Cuando el creativo demuestre que funciona, se mueve al conjunto principal.</li>
+      </ul>
+    </div>
+
+    <div class="pull">
+      <p class="big">La única excepción a esperar 7 días</p>
+      <p class="sub">Si un anuncio nuevo se lleva la mayoría del presupuesto y hunde el coste: 24 h mínimo, observas 48 h y lo cortas. Solo en ese caso se decide antes de la semana.</p>
+    </div>
+
+    <h3>Tres reglas de una campaña local real</h3>
+
+    <div class="grid g3">
+      <div class="card">
+        <span class="kicker">La pausa técnica</span>
+        <h4>Iguala el gasto antes de comparar</h4>
+        <p>Un creativo con 22 € y otro con 3 € no se comparan: comparas una prueba con un vacío. Pausa el que va por delante hasta que el otro alcance gasto equivalente.</p>
+        <p><strong>Es una pausa, no un veredicto.</strong> Cuesta como mucho un lead.</p>
+      </div>
+      <div class="card dd no">
+        <span class="kicker">El historial ahoga</span>
+        <h4>Aunque esté apagado</h4>
+        <p>El que ya gastó mucho deja al conjunto acostumbrado a él, y los nuevos entran con tasa estimada cero. En una campaña local de 10 €/día, un solo anuncio se llevó el <strong>81 % del gasto histórico</strong>: el resto nunca llegó a correr.</p>
+      </div>
+      <div class="card dd no">
+        <span class="kicker">Estáticas</span>
+        <h4>No ganan el reparto contra un vídeo</h4>
+        <p>En esa misma campaña las dos fotos acumularon 1,08 € y 0,00 € frente a 120 € y 22 € de los vídeos. Para probarlas de verdad necesitan <strong>conjunto propio</strong>. Es de los pocos casos que lo justifican.</p>
+        <p><strong>Y hay una capa más:</strong> el problema no es solo el reparto, es que la estática no retiene — la gente se queda viendo más un vídeo. El arreglo no es meterles presupuesto, es <strong>mejorarlas: que salga la persona en imagen</strong>, no texto sobre fondo de color.</p>
+      </div>
+    </div>
+
+    <h3>¿Campaña de ganadores y campaña de test?</h3>
+
+    <p class="lede"><strong>El problema que la justificaba:</strong> con tres ganadores en el mismo conjunto, un cuarto anuncio nuevo no recibe presupuesto suficiente para validarse. Meta lo ahoga. Durante años la respuesta fue separar en dos campañas: una de ganadores y otra de test con presupuesto propio.</p>
+
+    <div class="pull">
+      <p class="big">Hoy ya no hace falta separar nada</p>
+      <p class="sub">Push Delivery resuelve exactamente eso <strong>dentro del mismo conjunto</strong>, sin partir la señal y sin reiniciar aprendizaje. Separar campañas era el apaño para un problema que la plataforma ya tiene resuelto.</p>
+      <p class="sub"><strong>La regla:</strong> mantén una campaña. Si un anuncio nuevo no arranca, empújalo. Solo si no tienes Push Delivery, abre conjunto de test dentro de la misma campaña — nunca campaña aparte.</p>
+    </div>
+  </section>
+
+  <!-- =============== ESCALADO =============== -->
+  <section id="escalado">
+    <div class="sec-head">
+      <h2>Escalado</h2>
+      <span class="tag">Parte 6</span>
+    </div>
+
+    <h3>Subir el presupuesto</h3>
+
+    <p class="lede"><strong>La regla del 20 % no es de Meta.</strong> Es un apaño para no reiniciar la fase de aprendizaje. Antes de aplicarla, mira si tienes aprendizaje que proteger.</p>
+
+    <div class="pull">
+      <p class="big">(CPL objetivo × 50) ÷ 7 = presupuesto diario para salir de aprendizaje</p>
+      <p class="sub">Con un CPL objetivo de 5 €: <strong>36 €/día</strong>. Por debajo estás en <em>aprendizaje limitado</em> de forma permanente, no temporal. <strong>No es catastrófico</strong> — se puede ser rentable ahí, y salir da como mucho un 10-20 % de mejora. Pero significa que por debajo de esa cifra <strong>la regla del 20 % no aplica: no hay nada que reiniciar.</strong></p>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Presupuesto actual</th>
+            <th>Salto sano</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">Hasta 50 €/día</td>
+            <td><strong>Doblar de golpe</strong> <span class="chip chip-good">Presupuesto local</span></td>
+          </tr>
+          <tr>
+            <td class="num">100 → 150 €/día</td>
+            <td>+50 %</td>
+          </tr>
+          <tr>
+            <td class="num">800 → 1.000 €/día</td>
+            <td>+20 %</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid g3">
+      <div class="card">
+        <h4>Una subida al día como máximo</h4>
+        <p>Y en presupuestos ya altos, <strong>+20 % cada 48-72 h</strong>, solo cuando el dato de cierre confirme que aguanta. Si va mal, <strong>espera 3 días completos</strong> antes de bajar.</p>
+      </div>
+      <div class="card dd no">
+        <h4>Nunca dupliques campañas para escalar</h4>
+        <p>Fragmentas la señal y el anuncio que pierde el desempate deja de entregarse. <strong>Duplicar para cambiar de geografía es otra cosa</strong> — ahí las audiencias no se cruzan y es legítimo.</p>
+      </div>
+      <div class="card">
+        <h4>Una variable cada vez</h4>
+        <p>Al doblar, mantén los ganadores y añade 1-2 creativos. Dos cambios el mismo día no se leen. Y con el doble de gasto se queman al doble de rápido.</p>
+      </div>
+    </div>
+
+    <h3>Cinco reglas al subir presupuesto</h3>
+
+    <div class="pull">
+      <p class="big">Nunca dobles el presupuesto de una campaña que no funciona</p>
+      <p class="sub">Entrar a decir «no está funcionando, le voy a meter el doble a ver qué pasa» es perder el dinero, y es el error más común de todos. Si no funciona, <strong>no se le echa dinero: se abre campaña nueva con anuncios frescos</strong> y se arranca con presupuesto suficiente para testear rápido.</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="card dd no">
+        <span class="kicker">Regla 2</span>
+        <h4>La curva en U invertida</h4>
+        <p>Más dinero deja de dar más rentabilidad a partir de un punto y empieza a restarla. <strong>Ese punto se encuentra testeando, no calculándolo.</strong></p>
+        <p>Caso real: una campaña que rinde a 200 €/día <strong>empieza a perder dinero a 300 €</strong>. No hay fórmula — se encuentra probando.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Regla 3</span>
+        <h4>El ritmo depende del tramo</h4>
+        <p>Abajo se dobla, arriba se sube un 20 %. <strong>No son reglas rivales: son dos tramos de la misma curva.</strong> El corte está en los ~36 €/día que salen de la cuenta de la fase de aprendizaje — por debajo no hay aprendizaje que romper, así que doblar no rompe nada; por encima sí lo hay y toca ir fino.</p>
+        <p>En el tramo medio, +10-15 % cada 24 h y solo si el coste por lead se ha mantenido.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Regla 4</span>
+        <h4>El mercado manda sobre el porcentaje</h4>
+        <p>Subir 10 € sobre 200 € no es lo mismo que subir 10 € sobre 5 €. Y subirlo en un país de 300 millones de personas no es lo mismo que en una región de dos.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Regla 5</span>
+        <h4>Con muchas campañas, escalar es trivial</h4>
+        <p>Con 12-15 campañas abiertas se puede subir un <strong>30 % del total de golpe</strong>, porque son 2 € por campaña. Otro argumento a favor de repartir la estructura.</p>
+      </div>
+    </div>
+
+    <h3>Abrir ciudades</h3>
+
+    <div class="pull">
+      <p class="big">Ciudad nueva = creativos nuevos</p>
+      <p class="sub">El gancho nombra la ciudad. Si abres una ciudad nueva con el vídeo que nombra la anterior, pagas el CPM de la nueva para servir un anuncio que descalifica a todo el que lo ve. <strong>Regrabar solo el gancho basta</strong>: mismo guion, mismo plano, diez minutos por vídeo.</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h4>Cómo saber si la ciudad se agotó</h4>
+        <p>Dos disparadores, y con cualquiera de los dos vale:</p>
+        <ul>
+          <li><strong>Frecuencia por encima de 3,5 con el CTR cayendo.</strong></li>
+          <li><strong>No consigues gastar el presupuesto diario.</strong></li>
+        </ul>
+        <p>Si la frecuencia sigue por debajo de 2, <strong>todavía queda ciudad</strong> y el problema no es el tamaño: es el creativo.</p>
+      </div>
+      <div class="card dd no">
+        <h4>Antes de abrir: ¿podéis entregar allí?</h4>
+        <p>No es decisión de campaña, es de negocio. Si tu filmmaker tiene cerrado el desplazamiento en una provincia, si tus visitas presenciales solo cubren esa zona y si además vendes <strong>exclusividad de categoría en ese territorio</strong>, abrir la ciudad de al lado te rompe las tres cosas a la vez.</p>
+      </div>
+    </div>
+
+    <h3>La región entera sí. El país entero no.</h3>
+
+    <div class="grid g2">
+      <div class="card dd yes">
+        <h4>Abrir la región: ventajas y poca desventaja</h4>
+        <p>Los anuncios se queman más despacio y el lead puede salir algo más barato. <strong>Una ciudad de 60.000 habitantes se te queda pequeña enseguida</strong> — es lo que hace que el vídeo ganador suba de frecuencia y se queme en días.</p>
+        <p><strong>El país entero, no.</strong> Ahí sí se pierde mucho: pagas CPM de mercados donde no puedes entregar y diluyes la señal.</p>
+      </div>
+      <div class="card">
+        <h4>Cómo hacerlo</h4>
+        <p>No edites la campaña que ya corre. <strong>Duplícala, cambia la geografía y publica.</strong> Si la original no está optimizada, no hay aprendizaje que proteger y puedes hacerlo sin miedo.</p>
+        <p><strong>El ciclo:</strong> abro una ciudad → se me queda pequeña → amplío a la región → capto diez clientes → baja la eficiencia → abro otra región. Es así todo el rato.</p>
+<p><strong>Esto no contradice lo de escalar ciudad a ciudad.</strong> Son dos cosas distintas: aquella regla habla del <em>creativo</em> (si el gancho nombra una ciudad, no lo sirvas en otra) y esta de la <em>geografía del conjunto</em>. Se cumplen las dos a la vez abriendo la región y haciendo que el gancho no nombre una ciudad concreta. Y no se abre por norma: se abre <strong>cuando salta el disparador</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== DESTINO =============== -->
+  <section id="destino">
+    <div class="sec-head">
+      <h2>Escalera de fricción</h2>
+      <span class="tag">Parte 7</span>
+    </div>
+
+    <p class="lede">A dónde mandas el tráfico. <strong>Se sube de escalón con más autoridad y más información. No se empieza arriba.</strong></p>
+
+    <div class="ladder">
+      <div class="step step-now">
+        <span class="lvl">1</span>
+        <div>
+          <div class="name">Formulario nativo, sin lógica condicional <span class="chip chip-acc">Estamos aquí</span></div>
+          <div class="when">Interesa volumen: el algoritmo aprende y tú ves qué perfil llega.</div>
+        </div>
+        <div class="meter"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="step">
+        <span class="lvl">2</span>
+        <div>
+          <div class="name">Formulario con lógica condicional</div>
+          <div class="when">Cuando ya sabes qué perfil no te sirve nunca.</div>
+        </div>
+        <div class="meter"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="step">
+        <span class="lvl">3</span>
+        <div>
+          <div class="name">Landing que redirige a WhatsApp</div>
+          <div class="when">Para que vean algo antes de contactar.</div>
+        </div>
+        <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="step">
+        <span class="lvl">4</span>
+        <div>
+          <div class="name">Landing con vídeo + formulario embebido</div>
+          <div class="when"><strong>Truco:</strong> primero nombre, teléfono y email → Enviar, y <em>después</em> las preguntas largas. Quien no termina ya es lead repescable.</div>
+        </div>
+        <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      </div>
+      <div class="step">
+        <span class="lvl">5</span>
+        <div>
+          <div class="name">Landing con vídeo + agenda directa</div>
+          <div class="when">Cuando el tráfico ya te conoce.</div>
+        </div>
+        <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+      </div>
+      <div class="step">
+        <span class="lvl">6</span>
+        <div>
+          <div class="name">Calendario de pago</div>
+          <div class="when">Nivel Hormozi.</div>
+        </div>
+        <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      </div>
+    </div>
+
+    <div class="pull">
+      <p class="big">No más de 3 días entre que agendan y la llamada</p>
+    </div>
+  </section>
+
+  <!-- =============== FORMULARIO =============== -->
+  <section id="formulario">
+    <div class="sec-head">
+      <h2>El formulario</h2>
+      <span class="tag">Parte 8</span>
+    </div>
+
+    <div class="grid g3">
+      <div class="card">
+        <h4>Cero lógica condicional al principio</h4>
+        <p>El algoritmo necesita volumen y tú información. Se descarta cuando haya un problema real identificado.</p>
+      </div>
+      <div class="card">
+        <h4>4-5 preguntas está bien</h4>
+        <p>Quien rellena está interesado. Nadie rellena un formulario sin querer.</p>
+      </div>
+      <div class="card">
+        <h4>Botón de WhatsApp al final</h4>
+        <p>Con el número verificado. Se usa mucho más de lo que parece.</p>
+      </div>
+    </div>
+
+    <h3>El filtro que funciona es el económico</h3>
+
+    <div class="grid g2">
+      <div class="card dd yes">
+        <span class="kicker">Opción A — la fácil</span>
+        <h4>Subir el rango más bajo</h4>
+        <p>Si por 500 € no puedes hacer nada, que la opción mínima sea <strong>700-800 €</strong>. El que tiene 400 € no marca 800 €; el que va con 600 € sí marca 700 €, y ese sí te sirve.</p>
+        <p><strong>Contraintuitivo:</strong> si pones «menos de 500», la gente piensa que algo podrás hacerle y lo marca.</p>
+      </div>
+      <div class="card dd yes">
+        <span class="kicker">Opción B — la directa</span>
+        <h4>Preguntar el precio a la cara</h4>
+        <p>«Nuestro servicio cuesta X, ¿podrías permitírtelo?»</p>
+        <p>
+          <span class="chip chip-good">Sí</span>
+          <span class="chip chip-good">Sí, pero tengo dudas</span>
+          <span class="chip chip-warn">No puedo ahora</span>
+        </p>
+        <p>De 20 formularios, la gran mayoría en las dos primeras. <strong>«Depende de las garantías» es la mejor respuesta:</strong> tiene el dinero y necesita que le convenzas.</p>
+      </div>
+    </div>
+
+    <h3>El fallo del tramo más bajo</h3>
+
+    <div class="pull">
+      <p class="big">El tramo más bajo recoge a todo el que está por debajo</p>
+      <p class="sub">Caso real: un formulario cuyo tramo más bajo era <span class="num">500-1.000 €</span>. De los 8 leads que entraron, <strong>2 marcaron ese tramo y al hablar con ellos resultó que tenían menos</strong>. Lo marcaron porque no había un botón por debajo.</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="card dd yes">
+        <span class="kicker">Arreglo 1</span>
+        <h4>Un tramo que descualifique</h4>
+        <p>Añadir <strong>«0 a 500 €» marcado como descalificador</strong>. No solo filtra: hace que <strong>Meta no lo cuente como lead</strong> y deje de optimizar hacia ese perfil.</p>
+        <p>Sin ese tramo, el suelo de tu escala se convierte en el cajón de sastre de todos los que no llegan.</p>
+      </div>
+      <div class="card dd yes">
+        <span class="kicker">Arreglo 2</span>
+        <h4>Claim arriba del formulario</h4>
+        <p>«Ten en cuenta que nuestros presupuestos van desde X €.» <strong>Descarta antes de que rellene, no después.</strong></p>
+      </div>
+    </div>
+
+    <div class="card dd no">
+      <span class="kicker">El error de segunda vuelta</span>
+      <h4>El número del claim es tu suelo real</h4>
+      <p>No el que te suene bien. Si tu servicio más barato son 750 € al mes y el claim dice 500 €, vuelves a tener exactamente el mismo problema un escalón más abajo: te entran los de 500 y te los comes tú.</p>
+    </div>
+
+    <h3>Fontanería</h3>
+
+    <div class="grid g2">
+      <div class="card">
+        <h4>Hoja de cálculo de Google</h4>
+        <p>Conectada al formulario, vuelca todo sola. <strong>No editar nada dentro</strong> o se desconfigura: solo colorear o escribir fuera. Bloquéala antes de dársela a nadie.</p>
+      </div>
+      <div class="card">
+        <h4>GoHighLevel</h4>
+        <p><strong>Mapear el formulario</strong> o la automatización no dispara — es el fallo clásico. Los campos se crean antes en Custom Fields.</p>
+        <p><span class="num">Lead Form Submit</span> → <span class="num">Create Opportunity</span> + tag.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== METRICAS =============== -->
+  <section id="metricas">
+    <div class="sec-head">
+      <h2>Métricas</h2>
+      <span class="tag">Parte 9</span>
+    </div>
+
+    <div class="pull">
+      <p class="big">Coste por lead. Todo lo demás son métricas de control.</p>
+      <p class="sub">El CTR sube o baja según el sector y no te dice qué hacer con la campaña. Lo único que decide es el coste por resultado.</p>
+      <p class="sub"><strong>No existe un coste por lead universal.</strong> Depende del ticket, del sector, de lo conocida que sea la cuenta y de cuánto estés segmentando. En un negocio local 5 € puede parecer caro; con ticket alto, 15 € es barato si cierra. <strong>Cada cuenta tiene su baremo: no copies el umbral de un cliente a otro.</strong></p>
+    </div>
+
+    <h3>La fase de aprendizaje no es una métrica de decisión</h3>
+
+    <p class="lede">Con 20 €/día en un mercado local no vas a alcanzar nunca las ~50 conversiones semanales que Meta pide para salir de aprendizaje. <strong>Da igual.</strong></p>
+
+    <p class="lede">Si una campaña se queda en aprendizaje y te está funcionando, no pasa absolutamente nada. Es el estado normal de una campaña local. <strong>No mires la fase de aprendizaje: mira cuándo estás cerrando.</strong></p>
+
+    <div class="grid g2">
+      <div class="card dd yes">
+        <h4>La cuenta que sí hay que hacer</h4>
+        <p><strong>Cuántos leads necesitas para cerrar uno.</strong> Con 20 €/día son 140 €/semana; si de esos 7 leads cierras 1 y el ticket son ~1.000 €, la campaña es rentable esté o no en aprendizaje.</p>
+      </div>
+      <div class="card dd no">
+        <h4>Pero eso no exculpa el CPL</h4>
+        <p><strong>20-25 € por lead es caro</strong>, y solo se justifica si cierras 1 de cada 10 con leads hipercualificados. Si no cierras a esa tasa, hay que bajarlo.</p>
+        <p>Para diagnosticar por qué está caro se mira lo demás: frecuencia, calidad del lead, CTR.</p>
+      </div>
+    </div>
+
+    <h3>Las dos señales de agotamiento</h3>
+
+    <div class="grid g2">
+      <div class="card">
+        <span class="kicker">Señal 1</span>
+        <h4>Frecuencia por encima de 2</h4>
+        <p>Enciende la bombilla, no es regla dura: hay anuncios a 2 y pico que siguen dando leads a 4 € y no hay por qué tocarlos. Es el aviso de que deja de encontrar gente nueva.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Señal 2 — la buena</span>
+        <h4>Máximo contra últimos 7 días</h4>
+        <p><span class="num">Máximo → 4 €</span> · <span class="num">7 días → 7 €</span></p>
+        <p><strong>El anuncio está muriendo</strong>, y suele coincidir con frecuencia alta. Si esperas a que la media histórica se estropee, llevas semanas pagando de más.</p>
+      </div>
+    </div>
+
+    <h3>La frecuencia no tiene un umbral, tiene tres</h3>
+
+    <p class="lede">Circulan varias cifras y parecen contradecirse. No lo hacen: <strong>cada una responde a una pregunta distinta.</strong> Antes de usar un número, mira qué estás decidiendo.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Qué decides</th>
+            <th>Umbral</th>
+            <th>Qué haces</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>¿Este anuncio se está quemando?</td>
+            <td class="num">Frecuencia &gt; 2</td>
+            <td>Bombilla temprana. <strong>No decide sola</strong> — confírmalo con máximo contra últimos 7 días</td>
+          </tr>
+          <tr>
+            <td>¿El creativo está fatigado de verdad?</td>
+            <td class="num">Frecuencia &gt; 3<br>+ CTR −15 %<br>+ distribución cayendo</td>
+            <td>Las tres a la vez. Es la confirmación: <strong>rota</strong></td>
+          </tr>
+          <tr>
+            <td>¿La geografía se me ha quedado pequeña?</td>
+            <td class="num">Frecuencia &gt; 3,5<br>con CTR cayendo</td>
+            <td>No es problema del anuncio: <strong>ensancha el mapa</strong>. También cuenta como señal no poder gastar el presupuesto diario</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="lede"><strong>En audiencia local pequeña baja todos los umbrales.</strong> Con 60.000 habitantes llegas a frecuencia 2 en días, y ahí el 2 sí es accionable.</p>
+
+    <h3>Cuándo matar un anuncio</h3>
+    <p class="lede">No hay umbral fijo: <strong>si entra un lead más, ¿a cuánto baja, y es plausible que entre?</strong> Cuanto más ha gastado, menos margen de recuperarse.</p>
+
+    <div class="calc">
+      <div class="calc-head">
+        <span class="title">¿Lo mato o lo dejo?</span>
+        <span class="hint">El razonamiento del siguiente lead</span>
+      </div>
+      <div class="calc-body">
+        <div class="field">
+          <label for="spend">Gastado €</label>
+          <input type="number" id="spend" value="10" min="0" max="100000" step="1">
+        </div>
+        <div class="field">
+          <label for="leads">Leads conseguidos</label>
+          <input type="number" id="leads" value="1" min="0" max="10000" step="1">
+        </div>
+        <div class="field">
+          <label for="target">Objetivo € / lead</label>
+          <input type="number" id="target" value="3" min="0.5" max="1000" step="0.5">
+        </div>
+      </div>
+      <div class="out">
+        <div class="stat">
+          <span class="k">Coste actual</span>
+          <span class="v" id="k-now">10,00 €</span>
+          <span class="n" id="k-now-note"></span>
+        </div>
+        <div class="stat">
+          <span class="k">Con 1 lead más</span>
+          <span class="v" id="k-one">5,00 €</span>
+          <span class="n">Si entra otro ahora</span>
+        </div>
+        <div class="stat">
+          <span class="k">Faltan</span>
+          <span class="v" id="k-need">3</span>
+          <span class="n">Leads para llegar al objetivo</span>
+        </div>
+        <div class="verdict" id="k-verdict"></div>
+      </div>
+    </div>
+
+    <h3>Follow Me Ads — métrica distinta</h3>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Coste por seguidor</th>
+            <th>Lectura</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">1,20 - 1,30 €</td>
+            <td>En precio para el nicho de agencias</td>
+            <td><span class="chip chip-good">Mantener</span></td>
+          </tr>
+          <tr>
+            <td class="num">1,00 €</td>
+            <td>El límite de lo caro</td>
+            <td><span class="chip chip-warn">Vigilar</span></td>
+          </tr>
+          <tr>
+            <td class="num">2,00 € +</td>
+            <td>«No existe. Es muy malo»</td>
+            <td><span class="chip chip-bad">Fuera</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="lede"><strong>La columna de seguidores del desglose no es fiable.</strong> Por eso los Follow Me Ads se lanzan impulsando la publicación y el coste real se mira ahí.</p>
+
+    <div class="pull">
+      <p class="big">Formato condicional: verde se mantiene, rojo se rota</p>
+      <p class="sub">Se personalizan las columnas del administrador con el umbral de coste por resultado. Convierte la revisión diaria en treinta segundos. Media hora al día basta. <strong>El umbral solo lo puedes poner después de haber trabajado esa cuenta</strong> y saber qué es normal en ella.</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <span class="kicker">Ojo</span>
+        <h4>La configuración es por cuenta, no global</h4>
+        <p>Hay que rehacerla en cada cuenta publicitaria. Merece la pena tener <strong>dos vistas guardadas</strong>: una de métricas de control y otra de análisis, que aísle hook y cuerpo del anuncio.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Para qué sirve de verdad</span>
+        <h4>Los colores no son para ti</h4>
+        <p>Trabajando a diario acabas perdiendo más tiempo poniendo colores que mirando los datos. El valor del formato condicional <strong>es comercial, no analítico.</strong></p>
+        <p>Un cliente que abre el informe y ve la casilla en rojo entiende en un segundo que toca rotar. Es un entregable barato y vistoso que hace visible tu trabajo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== DELEGAR =============== -->
+  <section id="delegar">
+    <div class="sec-head">
+      <h2>Delegar esto</h2>
+      <span class="tag">Parte 10</span>
+    </div>
+
+    <div class="grid g3">
+      <div class="card dd yes">
+        <span class="kicker">Se delega</span>
+        <h4>La redacción de guiones</h4>
+        <p>Un redactor bien briefado te los entrega al <strong>90-95 %</strong>: corriges cuatro palabras y descartas uno de cada cinco. <strong>Eso es un buen resultado, no un problema.</strong></p>
+      </div>
+      <div class="card">
+        <span class="kicker">La clave</span>
+        <h4>El input, no la corrección</h4>
+        <p>Más tiempo explicando y pasando referencias que revisando después. Brand book, tipografía y colores se pasan una vez y no se discuten.</p>
+      </div>
+      <div class="card dd no">
+        <span class="kicker">No se delega</span>
+        <h4>El administrador</h4>
+        <p>A nivel técnico hay errores demasiado caros como para jugárselos. Media hora al día basta para llevarlo tú.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== AGOSTO 2026 =============== -->
+  <section id="agosto2026">
+    <div class="sec-head">
+      <h2>La plataforma en 2026</h2>
+      <span class="tag">Parte 11</span>
+    </div>
+
+    <div class="card dd no">
+      <span class="kicker">Antes de leer</span>
+      <p>Meta cambió bastante entre 2025 y 2026. Esta parte recoge <strong>qué ha cambiado en la plataforma</strong> y qué implica para todo lo anterior. Casi todo lo refuerza; donde no, está marcado.</p>
+    </div>
+
+    <h3>Andromeda: el creativo es ahora el targeting</h3>
+
+    <div class="pull">
+      <p class="big">Meta ya no pregunta a quién enseñar tu anuncio, sino qué anuncio enseñar a cada persona</p>
+      <p class="sub">Andromeda filtra por el contenido del creativo <strong>antes</strong> de la subasta: si tu anuncio no pasa esa criba, tu puja y tu segmentación dan igual. Meta cifra en <strong>~56 %</strong> el peso del creativo en el resultado — más que segmentación, presupuesto, ubicaciones y horario juntos.</p>
+    </div>
+
+    <p class="lede">Tres consecuencias, y las tres <strong>refuerzan todo lo anterior</strong>:</p>
+
+    <div class="grid g3">
+      <div class="card dd yes">
+        <h4>«La primera frase segmenta» es literal</h4>
+        <p>Ya no es solo buen copy: es por donde Meta decide a quién enseñárselo. Es el mecanismo de targeting.</p>
+      </div>
+      <div class="card dd yes">
+        <h4>Diversidad, no volumen</h4>
+        <p>Andromeda agrupa los creativos parecidos bajo la misma entidad: <strong>30 variaciones de un concepto rinden como una sola.</strong> Es la razón técnica de no publicar el mismo vídeo con tres hooks.</p>
+      </div>
+      <div class="card dd yes">
+        <h4>La fatiga llega antes</h4>
+        <p>La rotación rápida importa más que hace dos años.</p>
+      </div>
+    </div>
+
+    <div class="pull">
+      <p class="big">Marco PDA: persona · deseo · nivel de consciencia</p>
+      <p class="sub">Para sacar ángulos distintos de verdad. De quien no sabe que tiene el problema a quien ya te está comparando. Da 8-12 conceptos realmente distintos en vez de 30 variaciones del mismo.</p>
+    </div>
+
+    <h3>Segmentación y estructura</h3>
+
+    <div class="grid g2">
+      <div class="card">
+        <h4>Menos segmentación, con una excepción</h4>
+        <p>Público amplio gana a apilar intereses. <strong>No segmentes por edad ni género</strong> salvo certeza absoluta.</p>
+        <p><strong>La excepción que no cambia: la geografía.</strong> En negocio local hay que cerrar la ciudad, y por eso el Advantage+ de audiencia sigue desactivado. Esa parte no se toca.</p>
+      </div>
+      <div class="card dd no">
+        <h4>Consolidar <span class="chip chip-good">Consenso 2026</span></h4>
+        <p>Meta reporta que un conjunto con 25 creativos batió a cinco conjuntos de cinco: <strong>+17 % conversiones a −16 % de coste</strong>.</p>
+        <p>La práctica antigua abría conjunto nuevo al pasar de 5 anuncios activos. Hoy el consenso es el contrario: <strong>una campaña, más creativos dentro</strong>, y el reparto se corrige con Push Delivery en vez de con estructura. <strong>Por debajo de 50 €/día casi no se nota</strong>, porque el ÷ 4 te deja en 3-5 anuncios igualmente.</p>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h4>5-8 anuncios por campaña</h4>
+        <p>Máximo sano en presupuestos normales. Lanzar muchos de golpe perjudica: cada anuncio nuevo entra con tasa de acción estimada cero y roba gasto a los que funcionan.</p>
+      </div>
+      <div class="card">
+        <h4>80/20 del mes 2 en adelante</h4>
+        <p>80 % del esfuerzo en iterar ganadores, 20 % en ángulos nuevos.</p>
+      </div>
+    </div>
+
+    <h3>Creativo y fatiga</h3>
+
+    <div class="grid g2">
+      <div class="card dd yes">
+        <h4>Talking head auténtico gana 2-3×</h4>
+        <p>El estilo UGC bate a la producción pulida en generación de leads. Es lo que ya hacemos: no hay que cambiar nada, hay que resistir la tentación de pulirlo.</p>
+      </div>
+      <div class="card">
+        <h4>La señal fiable de fatiga son tres a la vez</h4>
+        <p><span class="num">Frecuencia &gt; 3</span> + <span class="num">CTR −15 %</span> + <span class="num">distribución cayendo</span></p>
+        <p>La frecuencia sola va con retraso. El umbral de 2 sigue valiendo como bombilla temprana; estas tres juntas son la confirmación. Por debajo de 5.000 €/mes, refrescar <strong>una vez al mes</strong>: refrescar sin parar reinicia aprendizajes.</p>
+      </div>
+    </div>
+
+    <h3>Cambios que afectan a tus cifras</h3>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Cambio</th>
+            <th>Fecha</th>
+            <th>Qué implica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Atribución de clic</td>
+            <td class="num">mar 2026</td>
+            <td>Solo cuenta el <strong>clic en el enlace</strong>. Likes, comentarios, compartidos y expandir imagen pasan a un cubo aparte. Las campañas de vídeo son las que más caen en conversiones reportadas. <strong>No compares números de antes de marzo con los de ahora.</strong></td>
+          </tr>
+          <tr>
+            <td>Ventanas de atribución</td>
+            <td class="num">ene 2026</td>
+            <td>Fuera 7 días de visualización y 28 días. Queda <strong>1 día visualización + 7 días clic</strong>.</td>
+          </tr>
+          <tr>
+            <td>Tasa de ubicación España<br><span class="chip chip-bad">3 %</span></td>
+            <td class="num">1 jul 2026</td>
+            <td>Meta la cobra aparte en factura sobre las impresiones servidas en España. <strong>El presupuesto de campaña no la contempla</strong>, así que la factura supera el presupuesto fijado y el IVA va sobre el total. <strong>10 €/día reales son 10,30 € + IVA.</strong></td>
+          </tr>
+          <tr>
+            <td>Push Delivery to This Ad<br><span class="chip chip-good">Úsalo</span></td>
+            <td class="num">jul 2026</td>
+            <td>Dedicas un % del presupuesto del conjunto a un anuncio concreto durante unos días, <strong>sin reiniciar aprendizaje</strong>. Resuelve la inanición del anuncio nuevo y hace innecesario abrir campañas de test. Disponible en casi todas las cuentas desde el <strong>10 de julio</strong>.</td>
+          </tr>
+          <tr>
+            <td>Consentimiento UE</td>
+            <td class="num">2026</td>
+            <td>Los usuarios europeos pueden elegir anuncios menos personalizados. Parte de la audiencia española llega con datos limitados — más razón para que el creativo haga el trabajo.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pull">
+      <p class="big">Mete el 3 % en el presupuesto que le vendes al cliente</p>
+      <p class="sub">Una inversión de 600 €/mes son <strong>618 € + IVA</strong> reales en factura. Es poco dinero y una conversación muy fea si sale sola. <strong>Dilo en la llamada, no en la primera factura.</strong></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="cols">
+      <div>
+        <h5>Las tres cosas que más se incumplen</h5>
+        <ul>
+          <li>Excluir a tus propios seguidores</li>
+          <li>Verificar que el Advantage+ de audiencia quedó desactivado</li>
+          <li>Rotar antes de que el coste suba, no después</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Los tres errores más caros</h5>
+        <ul>
+          <li>Crear la cuenta publicitaria en la moneda o la zona horaria equivocada — no se puede cambiar</li>
+          <li>Doblar el presupuesto de una campaña que no funciona</li>
+          <li>Dejar el tramo más bajo del formulario abierto por abajo</li>
+          <li>Abrir una campaña de test cuando bastaba con empujar el anuncio</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Si solo te llevas una cosa</h5>
+        <ul>
+          <li><strong>Presupuesto ÷ 4 = anuncios activos.</strong> Todo lo demás se arregla; repartir 10 € entre seis anuncios no</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var eur = function (n) {
+      return n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    };
+
+    /* ---- calculadora de rotación ---- */
+    var budget = document.getElementById('budget');
+    var library = document.getElementById('library');
+
+    function rotation() {
+      var b = Math.max(1, Number(budget.value) || 0);
+      var lib = Math.max(0, Number(library.value) || 0);
+
+      var low = Math.floor(b / 4);
+      var high = Math.round(b / 4);
+      var active = Math.max(1, low);
+      var label = (low >= 1 && high > low) ? low + '-' + high : String(active);
+
+      var sets = Math.max(1, Math.ceil(active / 5));
+      var each = b / active;
+      var rounds = Math.floor(lib / active);
+
+      document.getElementById('o-ads').textContent = label;
+      document.getElementById('o-sets').textContent =
+        sets === 1 ? '1 conjunto' : sets + ' conjuntos de 5 máximo';
+      document.getElementById('o-each').textContent = eur(each);
+      document.getElementById('o-rounds').textContent = rounds;
+
+      var note = document.getElementById('o-each-note');
+      var verdict = document.getElementById('o-verdict');
+
+      if (each < 4) {
+        note.textContent = 'Por debajo de 4 €: no da señal';
+        verdict.innerHTML = '<span class="chip chip-bad">Ajustar</span> A ' + eur(each) +
+          ' por anuncio no se testea nada. Baja anuncios activos o sube el presupuesto.';
+      } else {
+        note.textContent = 'Suficiente para testear';
+        var missing = active * 3 - lib;
+        if (missing > 0) {
+          verdict.innerHTML = '<span class="chip chip-warn">Biblioteca corta</span> Aguantas ' +
+            rounds + ' rondas. Graba ' + missing + ' creativos más para no quedarte seco a mitad de mes.';
+        } else {
+          verdict.innerHTML = '<span class="chip chip-good">En regla</span> ' + label +
+            ' anuncios a ' + eur(each) + ' cada uno, con biblioteca para ' + rounds + ' rondas.';
+        }
+      }
+    }
+
+    budget.addEventListener('input', rotation);
+    library.addEventListener('input', rotation);
+    rotation();
+
+    /* ---- ¿lo mato o lo dejo? ---- */
+    var spend = document.getElementById('spend');
+    var leads = document.getElementById('leads');
+    var target = document.getElementById('target');
+
+    function kill() {
+      var s = Math.max(0, Number(spend.value) || 0);
+      var l = Math.max(0, Number(leads.value) || 0);
+      var t = Math.max(0.5, Number(target.value) || 0.5);
+
+      var now = l > 0 ? s / l : null;
+      var one = s / (l + 1);
+      var need = Math.max(0, Math.ceil(s / t) - l);
+
+      document.getElementById('k-now').textContent = now === null ? '—' : eur(now);
+      document.getElementById('k-now-note').textContent =
+        now === null ? 'Todavía sin leads' : (now <= t ? 'Por debajo del objetivo' : 'Por encima del objetivo');
+      document.getElementById('k-one').textContent = eur(one);
+      document.getElementById('k-need').textContent = need;
+
+      var v = document.getElementById('k-verdict');
+
+      if (s === 0) {
+        v.innerHTML = '<span class="chip chip-acc">Sin datos</span> No ha gastado nada. Déjalo correr.';
+      } else if (need === 0) {
+        v.innerHTML = '<span class="chip chip-good">Ganador</span> Ya está en objetivo a ' +
+          eur(now) + ' por lead. Este no se toca.';
+      } else if (need <= 3) {
+        v.innerHTML = '<span class="chip chip-good">Déjalo correr</span> Con ' + need +
+          ' lead' + (need === 1 ? '' : 's') + ' más llega al objetivo. Es plausible.';
+      } else if (need <= 6) {
+        v.innerHTML = '<span class="chip chip-warn">Vigílalo</span> Necesita ' + need +
+          ' leads más sin gastar nada. Justo. Compara últimos 7 días contra máximo.';
+      } else {
+        v.innerHTML = '<span class="chip chip-bad">Fuera</span> Harían falta ' + need +
+          ' leads más para bajar a ' + eur(t) + '. No va a pasar. Apágalo.';
+      }
+    }
+
+    spend.addEventListener('input', kill);
+    leads.addEventListener('input', kill);
+    target.addEventListener('input', kill);
+    kill();
+  })();
+</script>
+
+</body></html>
