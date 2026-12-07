@@ -32,16 +32,77 @@
   <div class="wrap">
     <span class="gigante">Gracias.</span>
     <h1 id="g-titulo">Tu compra está hecha.</h1>
-    <p class="t-intro">Te acaba de llegar un correo con todo lo necesario. Si en unos minutos no lo ves, mira en promociones o en spam, y si tampoco está, escríbeme a <a class="subrayado" href="mailto:hola@mikelserrano.com">hola@mikelserrano.com</a>.</p>
-    <p class="nota">El recibo del pago te lo manda Stripe aparte.</p>
-    <div class="accion"><a class="boton" href="../skills/">Ver el resto de skills</a></div>
+    <p class="t-intro" id="g-intro">Te acaba de llegar un correo con todo lo necesario. Si en unos minutos no lo ves, mira en promociones o en spam, y si tampoco está, escríbeme a <a class="subrayado" href="mailto:hola@mikelserrano.com">hola@mikelserrano.com</a>.</p>
+    <div class="recuadro" id="g-entrega" hidden>
+      <h2 id="g-entrega-titulo">Ya lo puedes bajar</h2>
+      <p id="g-entrega-texto"></p>
+      <a class="boton" id="g-boton" href="#">Descargar</a>
+      <div id="g-paso" hidden>
+        <p style="margin:28px 0 0">Después, abre Claude Code en la carpeta que sale al descomprimirlo y pégale esto:</p>
+        <pre id="g-paso-texto"></pre>
+        <div class="accion" style="margin-top:16px"><button class="boton hueco" type="button" data-copiar="g-paso-texto" data-label="Copiar el texto">Copiar el texto</button><span class="estado" aria-live="polite"></span></div>
+      </div>
+    </div>
+    <p class="nota" id="g-correo" hidden></p>
+    <div class="accion"><a class="boton hueco" href="../skills/">Ver el resto de skills</a></div>
   </div>
 </section>
 <script>
 (function () {
   var n = {"whatsapp": "Conector de WhatsApp para Claude", "guion": "Pack de guiones con Claude", "setter": "Setter de Instagram con Claude", "sesion": "Sesión 1 a 1 de Claude Code", "grupal": "Mentoría para agencias", "editor": "Sistema de edición con Claude", "plantillas": "Plantillas de Notion para agencias", "prospeccion": "Sistema de prospección automatizado"};
-  var p = new URLSearchParams(location.search).get('p');
-  if (p && n[p]) document.getElementById('g-titulo').textContent = n[p] + ': ya es tuyo.';
+  var sig = {"grupal": "En las próximas 24 horas te escribo por WhatsApp para meterte en el grupo.", "plantillas": "Ábrelas, dale a Duplicar arriba a la derecha y se copian en tu Notion."};
+  var abrir = {"plantillas": "Abrir las plantillas"};
+  var q = new URLSearchParams(location.search);
+  var p = q.get('p'), s = q.get('s') || '';
+  function $(id) { return document.getElementById(id); }
+  if (p && n[p]) $('g-titulo').textContent = n[p] + ': ya es tuyo.';
+  if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(s)) return;
+  var intro = $('g-intro'), original = intro.innerHTML, intentos = 0;
+  intro.textContent = 'Un momento, estoy preparando tu acceso.';
+  function sinDatos() { intro.innerHTML = original; }
+  function otraVez() { if (++intentos < 30) setTimeout(pedir, 2000); else sinDatos(); }
+  function pedir() {
+    fetch('https://mikelserrano-compras.setter-mikel.workers.dev/acceso?s=' + encodeURIComponent(s))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.pendiente) return otraVez();
+        if (!d || !d.ok) return sinDatos();
+        mostrar(d);
+      })
+      .catch(otraVez);
+  }
+  function mostrar(d) {
+    $('g-titulo').textContent = (d.nombreProducto || n[p] || 'Tu compra') + ': ya es tuyo.';
+    var b = $('g-boton');
+    if (d.enlace) {
+      b.href = d.enlace;
+      if (d.descarga) {
+        $('g-entrega-texto').textContent = 'Es un .zip: descárgalo y descomprímelo donde quieras tenerlo.';
+        if (d.paso) { $('g-paso-texto').textContent = d.paso; $('g-paso').hidden = false; }
+      } else {
+        $('g-entrega-titulo').textContent = 'Ya lo tienes';
+        $('g-entrega-texto').textContent = sig[d.producto] || 'Lo tienes en este enlace.';
+        b.textContent = abrir[d.producto] || 'Abrirlo';
+        b.target = '_blank';
+        b.rel = 'noopener';
+      }
+      $('g-entrega').hidden = false;
+      intro.textContent = 'Aquí abajo lo tienes. Te lo he mandado también por correo, para que no lo pierdas.';
+    } else {
+      intro.textContent = sig[d.producto] || 'Te acaba de llegar un correo con los siguientes pasos.';
+    }
+    var c = $('g-correo');
+    c.textContent = 'El correo ha ido a ' + d.email + (d.copiaA ? ' y a ' + d.copiaA + ', el de tu pago' : '') +
+      '. Si en unos minutos no lo ves, mira en promociones o en spam, o escríbeme a ';
+    var a = document.createElement('a');
+    a.className = 'subrayado';
+    a.href = 'mailto:hola@mikelserrano.com';
+    a.textContent = 'hola@mikelserrano.com';
+    c.appendChild(a);
+    c.appendChild(document.createTextNode('.'));
+    c.hidden = false;
+  }
+  pedir();
 })();
 </script>
 </main>
