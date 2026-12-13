@@ -48,6 +48,7 @@
         <div class="accion" style="margin-top:16px"><button class="boton hueco" type="button" data-copiar="g-paso-texto" data-label="Copiar el texto">Copiar el texto</button><span class="estado" aria-live="polite"></span></div>
       </div>
     </div>
+    <div id="g-extras"></div>
     <p class="nota" id="g-correo" hidden></p>
     <div class="accion"><a class="boton hueco" href="../skills/">Ver el resto de skills</a></div>
   </div>
@@ -96,6 +97,26 @@
     } else {
       intro.textContent = sig[d.producto] || 'Te acaba de llegar un correo con los siguientes pasos.';
     }
+    // la oferta añadida del pago, una caja por producto (13/12/2026)
+    (d.extras || []).forEach(function (x) {
+      if (!x.enlace) return;
+      var caja = document.createElement('div'); caja.className = 'recuadro';
+      var h = document.createElement('h2'); h.textContent = x.nombreProducto + ': también es tuyo'; caja.appendChild(h);
+      var t = document.createElement('p');
+      t.textContent = x.descarga ? 'Es otro .zip: descárgalo y descomprímelo aparte.' : (sig[x.producto] || 'Lo tienes en este enlace.');
+      caja.appendChild(t);
+      var bx = document.createElement('a'); bx.className = 'boton'; bx.href = x.enlace;
+      bx.textContent = x.descarga ? 'Descargar' : (abrir[x.producto] || 'Abrirlo');
+      if (!x.descarga) { bx.target = '_blank'; bx.rel = 'noopener'; }
+      caja.appendChild(bx);
+      if (x.descarga && x.paso) {
+        var pp = document.createElement('p'); pp.style.margin = '28px 0 0';
+        pp.textContent = 'Abre Claude Code en su carpeta y pégale esto:'; caja.appendChild(pp);
+        var pre = document.createElement('pre'); pre.textContent = x.paso; caja.appendChild(pre);
+      }
+      $('g-extras').appendChild(caja);
+    });
+    if ((d.extras || []).length) intro.textContent = 'Aquí abajo lo tienes todo. Te lo he mandado también por correo, un correo por producto.';
     var c = $('g-correo');
     c.textContent = 'El correo ha ido a ' + d.email + (d.copiaA ? ' y a ' + d.copiaA + ', el de tu pago' : '') +
       '. Si en unos minutos no lo ves, mira en promociones o en spam, o escríbeme a ';
