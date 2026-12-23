@@ -223,7 +223,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .ficha .wrap{max-width:820px}
 .migas{font-size:15px;color:var(--sombra);margin-bottom:clamp(26px,4vw,44px)}
 .migas a:hover{color:var(--azul)}
-.ficha .gigante{display:block;text-shadow:var(--brillo);font-size:clamp(34px,min(13vw,calc(118vw / var(--n,7))),168px);overflow-wrap:anywhere;font-weight:800;font-stretch:108%;line-height:.86;letter-spacing:-.05em;color:var(--azul);margin-left:-.04em}
+.ficha .gigante{display:block;text-shadow:var(--brillo);font-size:clamp(34px,min(13vw,calc(118vw / var(--n,7)),calc(1200px / var(--n,7))),168px);overflow-wrap:anywhere;font-weight:800;font-stretch:108%;line-height:.86;letter-spacing:-.05em;color:var(--azul);margin-left:-.04em}
 .ficha .tipo{display:block;margin-top:16px;font-size:16px;color:var(--niebla)}
 .ficha h1{font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:26px 0 16px;font-weight:700}
 .ficha .t-intro{margin:0 0 36px}
@@ -297,3 +297,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .carta .cuanto.azul{color:var(--azul-vivo)}
 .carta a{grid-template-columns:34% minmax(0,1fr) 170px}
 .palabras .muro-palabras{margin-top:0;font-size:clamp(24px,3.4vw,46px)}
+
+/* Extras en la portada (23/12/2026, Mikel: prospección, setter y WhatsApp a la vista): cada extra con su enlace */
+.extras{list-style:none;margin:0;padding:0;flex:1}
+.extras a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--noche-3);font-size:17px;font-weight:600;transition:color 160ms}
+.extras a:hover{color:var(--azul)}
+.extras b{white-space:nowrap}
